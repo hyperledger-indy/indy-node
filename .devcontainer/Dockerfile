@@ -21,12 +21,21 @@ RUN apt-get update -y && apt-get install -y \
 # Hyperledger
 RUN gpg --keyserver keyserver.ubuntu.com --recv-keys 9692C00E657DDE61 && \
     gpg --export 9692C00E657DDE61 > /etc/apt/keyrings/hyperledger.gpg
+
+# todo: Will be removed when libindy will have been replace by indy-vdr, askar, and indy-credx
+# bionic key
+RUN gpg --keyserver keyserver.ubuntu.com --recv-keys 3B4FE6ACC0B21F32 && \
+    gpg --export 3B4FE6ACC0B21F32 > /etc/apt/keyrings/ubuntu-bionic.gpg
 # ========================================================================================================
 
 # Plenum
 #  - https://github.com/hyperledger/indy-plenum/issues/1546
 #  - Needed to pick up rocksdb=5.8.8
 RUN echo "deb [signed-by=/etc/apt/keyrings/hyperledger.gpg] https://hyperledger.jfrog.io/artifactory/indy jammy dev rc" > /etc/apt/sources.list.d/hyperledger.list
+
+# todo: Will be removed when libindy will have been replace by indy-vdr, askar, and indy-credx
+RUN echo "deb [signed-by=/etc/apt/keyrings/ubuntu-bionic.gpg] http://security.ubuntu.com/ubuntu bionic-security main" > /etc/apt/sources.list.d/ubuntu-bionic.list
+RUN echo "deb [signed-by=/etc/apt/keyrings/hyperledger.gpg] https://hyperledger.jfrog.io/artifactory/indy bionic master" > /etc/apt/sources.list.d/hyperledger.list
 
 RUN apt update -y && apt install -y \
     # Python
@@ -50,14 +59,21 @@ RUN apt update -y && apt install -y \
     make \
     # Indy Node and Plenum
     # Indy SDK is not used anymore
-    #libindy \
-    libssl3 
+    # libindy \
+    ursa=0.3.2-1 \
+    libssl3 \
+    # Need to move libursa.so to parent dir
+    && mv /usr/lib/ursa/* /usr/lib && rm -rf /usr/lib/ursa
 
 RUN pip3 install -U \
     # Required by setup.py
     setuptools==75.8.0 \
     pyzmq==22.3.0 \
     Cython==0.29.36
+
+RUN pip3 uninstall -y ioflo || true
+
+RUN pip3 install --no-cache-dir git+https://github.com/ioflo/ioflo.git
 
 # install fpm
 RUN gem install --no-document rake dotenv:2.8.1 fpm:1.15.0 && \
