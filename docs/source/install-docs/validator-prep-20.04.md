@@ -23,12 +23,12 @@ By design, as a Node Operator, you are only allowed to operate one Validator nod
 
 ### 1.2. Hyperledger Indy and Indy-SDK
 
-All Node Operators on a network run the same codebase. This codebase is open source Validator node software developed under the [Hyperledger Indy](https://github.com/hyperledger/indy-node) project hosted and managed by the [Linux Foundation](https://www.linuxfoundation.org/). This enables Node Operators (and everyone else in the ecosystem) to be confident in the code running the network.
+All Node Operators on a network run the same codebase. This codebase is open source Validator node software developed under the [Hyperledger Indy](https://github.com/hyperledger-indy/indy-node) project hosted and managed by the [Linux Foundation](https://www.linuxfoundation.org/). This enables Node Operators (and everyone else in the ecosystem) to be confident in the code running the network.
 
 
 ## 2. Preliminaries to the Set Up
 
-Before you start the Node set up process, you’ll need to have a place where you can store all of the following information. You can make a copy of the [Node Installation Setup Template](https://github.com/hyperledger/indy-node/blob/main/docs/source/install-docs/node-installation-info.xlsx) to use for saving the needed information.
+Before you start the Node set up process, you’ll need to have a place where you can store all of the following information. You can make a copy of the [Node Installation Setup Template](https://github.com/hyperledger-indy/indy-node/blob/main/docs/source/install-docs/node-installation-info.xlsx) to use for saving the needed information.
 
 As you proceed through these steps, you will be generating data that will be needed later. As you follow the instructions and obtain the following, store them for later use:
 
@@ -65,7 +65,7 @@ You’ll need two machines: one will be your Validator node and the other a CLI 
 
 **Important:** For security reasons, you must NOT use your Validator node as a CLI machine. If you do, it could expose your Steward credentials needlessly.
 
-Your Validator **must run Ubuntu 20.04 (64-bit)** as this guide covers instructions for that version only. To install your Ubuntu Validator you can follow some public step-by-step instructions created for that purpose. [Install Docs](https://github.com/hyperledger/indy-node/tree/main/docs/source/install-docs)
+Your Validator **must run Ubuntu 20.04 (64-bit)** as this guide covers instructions for that version only. To install your Ubuntu Validator you can follow some public step-by-step instructions created for that purpose. [Install Docs](https://github.com/hyperledger-indy/indy-node/tree/main/docs/source/install-docs)
 
 This preparation guide recommends to use the [containerized Indy CLI](https://github.com/bcgov/von-network/blob/main/docs/Indy-CLI.md) in all environments and includes instructions only for that version.
 

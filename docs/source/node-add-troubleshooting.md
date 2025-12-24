@@ -63,4 +63,4 @@ While this might seem a bit unusual, this two step "restart the network" has bee
 NOTE: Sometimes when a network begins to exhibit "split-brain" behaviours, in severe cases the symptoms will recur. A complete network reset may be required to remedy the issue if this happens on your network (or apply a future network upgrade that contains an undetermined fix).
 
 #### Looking for other sypmtoms?
-For issues not covered here, there's also a great guide with some deeper troubleshooting tips: [Indy Network Troubleshooting]( https://github.com/hyperledger/indy-node/blob/main/docs/source/troubleshooting.md)
+For issues not covered here, there's also a great guide with some deeper troubleshooting tips: [Indy Network Troubleshooting]( https://github.com/hyperledger-indy/indy-node/blob/main/docs/source/troubleshooting.md)

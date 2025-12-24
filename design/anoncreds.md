@@ -15,7 +15,7 @@ Here you can find the requirements and design for Anoncreds workflow (including 
 ## Anoncreds References
 
 Anoncreds protocol links:
-- [Anoncreds Sequence Diagram](https://github.com/hyperledger/indy-sdk/blob/master/doc/libindy-anoncreds.svg)
+- [Anoncreds Sequence Diagram](https://github.com/hyperledger-indy/indy-sdk/blob/master/doc/libindy-anoncreds.svg)
 - [Anoncreds Protocol Math](https://github.com/hyperledger/ursa-docs/tree/master/specs/anoncreds1)
 - [Anoncreds Protocol Crypto API](https://github.com/hyperledger/ursa/blob/master/libursa/docs/anoncreds-design.md)
 

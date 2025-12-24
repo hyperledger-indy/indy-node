@@ -15,7 +15,7 @@ USER root
 # Install indy-cli
 RUN apt-get update -y && apt-get install -y libindy indy-cli
 # Install load script
-RUN pip3 install -e 'git+https://github.com/hyperledger/indy-node.git@master#egg=subdir&subdirectory=scripts/performance'
+RUN pip3 install -e 'git+https://github.com/hyperledger-indy/indy-node.git@master#egg=subdir&subdirectory=scripts/performance'
 
 USER indy
 # Init pool data

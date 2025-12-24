@@ -21,7 +21,7 @@ sed -i -- 's/^releasever=latest/#releasever=latest/' /etc/yum.conf
 
 #--------------------------------------------------------
 # The following steps were derived from:
-# https://github.com/hyperledger/indy-sdk
+# https://github.com/hyperledger-indy/indy-sdk
 # NOTE: Add links to README files here if you add any additional repos
 #       to the development_repos hash (ruby code above)
 

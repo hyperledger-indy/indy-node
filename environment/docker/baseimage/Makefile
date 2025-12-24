@@ -50,7 +50,7 @@ publish: clean $(BASE_CI_CORE_IMAGE_NAME)
 	@echo "Done"
 
 clean-docker:
-	docker images -q hyperledger/indy-* | xargs -r docker rmi -f
+	docker images -q hyperledger-indy/indy-* | xargs -r docker rmi -f
 	-rm -f $(patsubst %,$(BUILD_DIR)/%, $(IMAGES))
 
 clean:

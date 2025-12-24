@@ -55,7 +55,7 @@
 
 - name: Install performance scripts from the VCS
   pip:
-    name: "git+https://github.com/hyperledger/indy-node.git@{{ perf_scripts_ver }}#egg=subdir&subdirectory=scripts/performance"
+    name: "git+https://github.com/hyperledger-indy/indy-node.git@{{ perf_scripts_ver }}#egg=subdir&subdirectory=scripts/performance"
     virtualenv: "$HOME/{{ perf_scripts_venv_name }}"  # $HOME as a workaround
     virtualenv_python: python3
 

@@ -1,10 +1,10 @@
 # Setting Up a Test Indy Network in VMs
 
 **WARNING**: This guideline assumes using of a deprecated CLI and deprecated Getting Started Guide.
-Please have a look at [new client from SDK](https://github.com/hyperledger/indy-sdk/tree/master/cli) and new [Getting Started Guide](https://github.com/hyperledger/indy-sdk/blob/master/doc/getting-started/getting-started.md) instead.
+Please have a look at [new client from SDK](https://github.com/hyperledger-indy/indy-sdk/tree/master/cli) and new [Getting Started Guide](https://github.com/hyperledger-indy/indy-sdk/blob/master/doc/getting-started/getting-started.md) instead.
 
 When you're finished working through this document, you will be able to proceed through to the [*Getting
-Started Guide*](../../../../getting-started.md) or if you would like, you may continue setting up an actual Developer Environment connected to a sandbox by following these [instructions](https://github.com/hyperledger/indy-node/blob/master/environment/vagrant/sandbox/DevelopmentEnvironment/Virtualbox/Vagrantfile).
+Started Guide*](../../../../getting-started.md) or if you would like, you may continue setting up an actual Developer Environment connected to a sandbox by following these [instructions](https://github.com/hyperledger-indy/indy-node/blob/master/environment/vagrant/sandbox/DevelopmentEnvironment/Virtualbox/Vagrantfile).
 
 This document will guide you in configuring a private network of Indy
 validator nodes for testing and learning about Indy.  Additional servers
@@ -73,7 +73,7 @@ the quickest way to get all the necessary files (plus more).  Then navigate to t
 directory containing the scripts.
 
 ```sh
-$ git clone https://github.com/hyperledger/indy-node.git
+$ git clone https://github.com/hyperledger-indy/indy-node.git
 $ cd indy-node/environment/vagrant/training/vb-multi-vm
 $ git checkout stable
 ```

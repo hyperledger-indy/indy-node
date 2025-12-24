@@ -33,12 +33,12 @@ jobs:
         uses: actions/checkout@v4
       - name: get-release-info
         id: get-release-info
-        uses: hyperledger/indy-shared-gha/.github/actions/get-release-info@v1
+        uses: hyperledger-indy/indy-shared-gha/.github/actions/get-release-info@v1
         with:
           versionString: "${{ github.event.head_commit.message }}"
       - name: workflow-setup
         id: workflow-setup
-        uses: hyperledger/indy-shared-gha/.github/actions/workflow-setup@v1
+        uses: hyperledger-indy/indy-shared-gha/.github/actions/workflow-setup@v1
 
   createRelease:
     name: Create Release
@@ -110,7 +110,7 @@ jobs:
     name: Publish Artifacts
     needs: [release-infos, createRelease]
     if: needs.release-infos.outputs.isVersionBump == 'true' && needs.release-infos.outputs.publish == 'true'
-    uses: hyperledger/indy-shared-gha/.github/workflows/publish_artifacts.yaml@v1
+    uses: hyperledger-indy/indy-shared-gha/.github/workflows/publish_artifacts.yaml@v1
     with:
       COMPONENT: ${{ needs.release-infos.outputs.component }}
       UBUNTU_VERSION: ${{ needs.release-infos.outputs.UBUNTU_VERSION }}
@@ -123,7 +123,7 @@ jobs:
   convertPyVersion:
     name: "Convert to python version flavour"
     needs: [release-infos, publish_artifacts]
-    uses: hyperledger/indy-shared-gha/.github/workflows/pyVersionConversion.yaml@v1
+    uses: hyperledger-indy/indy-shared-gha/.github/workflows/pyVersionConversion.yaml@v1
     with:
       VERSIONTAG: ${{ needs.release-infos.outputs.VERSIONTAG }}
 
