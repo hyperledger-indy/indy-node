@@ -60,23 +60,23 @@ Use cases for artifacts
 ##### Build scripts
 
 We use [fpm](https://github.com/jordansissel/fpm) for packaging python code into deb packages. Build scripts are placed in `build-scripts` folders:
-- https://github.com/hyperledger/indy-node/blob/main/build-scripts
-- https://github.com/hyperledger/indy-plenum/blob/main/build-scripts
+- https://github.com/hyperledger-indy/indy-node/blob/main/build-scripts
+- https://github.com/hyperledger-indy/indy-plenum/blob/main/build-scripts
 
 We also pack some 3rd parties dependencies which are not presented in canonical ubuntu repositories:
-- https://github.com/hyperledger/indy-node/tree/main/build-scripts/ubuntu-2004/build-3rd-parties.sh
-- https://github.com/hyperledger/indy-plenum/tree/main/build-scripts//ubuntu-2004/build-3rd-parties.sh
+- https://github.com/hyperledger-indy/indy-node/tree/main/build-scripts/ubuntu-2004/build-3rd-parties.sh
+- https://github.com/hyperledger-indy/indy-plenum/tree/main/build-scripts//ubuntu-2004/build-3rd-parties.sh
 
 Each `build-scripts` folder includes `Readme.md`. Please check them for more details.
 
 #### Versioning
 
 - Please note, that we are using versioning that satisfies [PEP 440](https://www.python.org/dev/peps/pep-0440) with release segment as `MAJOR.MINOR.PATCH` that satisfies [SemVer](https://semver.org/) as well.
-- Version is set in the code (see [\_\_version\_\_.json](https://github.com/hyperledger/indy-node/blob/main/indy_node/__version__.json)).
-- Version is bumped for new releases / hotfixes either manually or using [bump_version.sh](https://github.com/hyperledger/indy-node/blob/main/indy_node/bump_version.sh) script. The latter is preferred.
+- Version is set in the code (see [\_\_version\_\_.json](https://github.com/hyperledger-indy/indy-node/blob/main/indy_node/__version__.json)).
+- Version is bumped for new releases / hotfixes either manually or using [bump_version.sh](https://github.com/hyperledger-indy/indy-node/blob/main/indy_node/bump_version.sh) script. The latter is preferred.
 - During development phase version includes developmental segment `devN`, where `N` is a unix timestamp at buildtime.
 - During release preparation phase (release / hotfix workflows) version includes pre-release segment `rcN`, where `N>=1` and set in the source code by developers.
-- Each dependency (including indy-plenum) has a strict version (see [setup.py](https://github.com/hyperledger/indy-node/blob/main/setup.py))
+- Each dependency (including indy-plenum) has a strict version (see [setup.py](https://github.com/hyperledger-indy/indy-node/blob/main/setup.py))
 - If you install indy-node (either from pypi, or from deb package), the specified in setup.py version of indy-plenum is installed.
 
 ## Release workflow

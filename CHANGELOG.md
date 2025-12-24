@@ -712,9 +712,9 @@ Summary: If there are NODE txns for adding/removing nodes interleaved with View 
 
 ### Additional Information:
 
-**Warning: Embedded command-line tool _indy_ is no longer available.** For further pool interaction use _indy-cli_ package https://github.com/hyperledger/indy-sdk/tree/master/cli
+**Warning: Embedded command-line tool _indy_ is no longer available.** For further pool interaction use _indy-cli_ package https://github.com/hyperledger-indy/indy-sdk/tree/master/cli
 
-[**indy-test-automation repo**](https://github.com/hyperledger/indy-test-automation) has been created for end-to-end tests and additional test tools [**(INDY-1766)**](https://jira.hyperledger.org/browse/INDY-1766)
+[**indy-test-automation repo**](https://github.com/hyperledger-indy/indy-test-automation) has been created for end-to-end tests and additional test tools [**(INDY-1766)**](https://jira.hyperledger.org/browse/INDY-1766)
 
 **The** [**INDY-1818**](https://jira.hyperledger.org/browse/INDY-1818) **(Init Indy Node should output Base58-encrypted verkey already) affects nodes adding.**
 
@@ -1087,7 +1087,7 @@ For more details about txn format changes see INDY-1421.**
 | Move the log compression into separate process. |   | [INDY-1275](https://jira.hyperledger.org/browse/INDY-1275) |
 | **Known Issue:** There's an incorrect read\_ledger info with seq\_no parameter. |   | [INDY-1415](https://jira.hyperledger.org/browse/INDY-1415) |
 | **Known Issue:** Pool upgrade should be performed simultaneously for all nodes due to txn format changes. All indy-cli pools should be recreated with actual genesis files. |   |   |
-| **List of breaking changes for migration from indy-node 1.3 to 1.4:** |   | [1.3-1.4 Migration Guide](https://github.com/hyperledger/indy-node/blob/master/docs/1.3_to_1.4_migration_guide.md) |
+| **List of breaking changes for migration from indy-node 1.3 to 1.4:** |   | [1.3-1.4 Migration Guide](https://github.com/hyperledger-indy/indy-node/blob/master/docs/1.3_to_1.4_migration_guide.md) |
 
 ### Upgrade Scripts:
 
@@ -1112,7 +1112,7 @@ recreate indy-cli pool using 1.4 pool genesis file (from 1.4 node)
 
 **List of breaking changes for migration from indy-node 1.3 to 1.4:**
 
-https://github.com/hyperledger/indy-node/blob/master/docs/1.3\_to\_1.4\_migration\_guide.md
+https://github.com/hyperledger-indy/indy-node/blob/master/docs/1.3\_to\_1.4\_migration\_guide.md
 
 **IndyNode 1.4 and LibIndy 1.5 compatibility:**
 
@@ -1130,7 +1130,7 @@ If an app wants to work with the latest master or Stable Node 1.4, then they nee
 
 call `indy_set_protocol_version(2)` during app initialization
 
-Use https://github.com/hyperledger/indy-sdk/blob/b4a2bb82087e2eafe5e55bddb20a3069e5fb7d0b/cli/README.md#old-python-based-cli-migration to export dids from your old CLI wallet to the new one (new indy-cli).
+Use https://github.com/hyperledger-indy/indy-sdk/blob/b4a2bb82087e2eafe5e55bddb20a3069e5fb7d0b/cli/README.md#old-python-based-cli-migration to export dids from your old CLI wallet to the new one (new indy-cli).
 
 
 
@@ -1160,7 +1160,7 @@ Use https://github.com/hyperledger/indy-sdk/blob/b4a2bb82087e2eafe5e55bddb20a306
 
 | Description | Workaround | Ticket |
 | --- | --- | --- |
-| Support was added for supervisord. |   | [https://github.com/hyperledger/indy-node/pull/588](https://jira.hyperledger.org/browse/INDY-1186) |
+| Support was added for supervisord. |   | [https://github.com/hyperledger-indy/indy-node/pull/588](https://jira.hyperledger.org/browse/INDY-1186) |
 | Indy-node dependencies are fixed.  |   |    |
 |   |   |   |    |
 

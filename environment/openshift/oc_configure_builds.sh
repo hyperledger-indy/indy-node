@@ -36,7 +36,7 @@ if [ -z "$GIT_REF" ]; then
 fi
 
 if [ -z "$GIT_URI" ]; then
-	GIT_URI="https://github.com/hyperledger/indy-node.git"
+	GIT_URI="https://github.com/hyperledger-indy/indy-node.git"
 	echo "Defaulting 'GIT_URI' to ${GIT_URI} ..."
 	echo
 fi

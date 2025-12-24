@@ -18,9 +18,9 @@ Sole purpose of backup instances is to compare their performance to master insta
 Instances are numbered, master is always 0, and backups are assigned numbers starting from 1.
 
 When node is starting up or detects that it is lagging behind the rest of the pool it can start process of **catch up**, which is basically downloading (along with consistency checks) of latest parts of ledgers from other nodes and applying transactions to state.
-More info about internals of Indy Node, including sequence diagrams of different processes can be found [here](https://github.com/hyperledger/indy-plenum/tree/master/docs/source/diagrams).
+More info about internals of Indy Node, including sequence diagrams of different processes can be found [here](https://github.com/hyperledger-indy/indy-plenum/tree/master/docs/source/diagrams).
 
-In order to be capable of automatically [upgrading](https://github.com/hyperledger/indy-node/blob/master/docs/source/pool-upgrade.md) itself Indy Node employs separate service called `indy-node-control`, which runs along with main service called `indy-node`.
+In order to be capable of automatically [upgrading](https://github.com/hyperledger-indy/indy-node/blob/master/docs/source/pool-upgrade.md) itself Indy Node employs separate service called `indy-node-control`, which runs along with main service called `indy-node`.
 Also it is worth noting that `indy-node` service is configured to automatically restart node process in case it crashes.
 
 ### Types of failures
@@ -40,22 +40,22 @@ However if more than _f_ nodes become affected then pool will not be able to do 
 ### Where to get info
 
 Most useful places get info are the following:
-- [Indy CLI](https://github.com/hyperledger/indy-sdk/tree/master/cli) can be used for sending read and write requests to pool, as well as checking general connectivity.
-- Either VALIDATOR_INFO command sent through Indy CLI (in case of Sovrin network you'll need to have keys for priveleged DID to do so), or [validator-info](https://github.com/hyperledger/indy-node/blob/master/design/validator_info.md) script run on validator node.
+- [Indy CLI](https://github.com/hyperledger-indy/indy-sdk/tree/master/cli) can be used for sending read and write requests to pool, as well as checking general connectivity.
+- Either VALIDATOR_INFO command sent through Indy CLI (in case of Sovrin network you'll need to have keys for priveleged DID to do so), or [validator-info](https://github.com/hyperledger-indy/indy-node/blob/master/design/validator_info.md) script run on validator node.
   These tools provide important information like how many nodes are connected to each other, when last write happened (due to freshness check it should happen at least once per 5 minutes), whether a view change is in progress now or other important data, which is useful to assess pool current health and can be a starting point for further investigation, when needed.
 - `journalctl` logs can be useful because they contain tracebacks of indy-node crashes, if they happened, and these logs are really easy to check.
   Sometime crashes can be due to some bugs in code, but also they can be caused by insufficient resource (either memory or disk space), and if this is the case `journalctl` logs can provide a quick answer.
 - Indy node logs, located in `/var/log/indy/<network name>/`.
   They can provide a lot of historical information, and very often are enough to get enough clues in order to properly diagnose situation, however they can be hard to read for unprepared.
   Lately most of the time it was enough to use `grep` and `sort` command-line tools to analyze them (although we'd recommend using [ripgrep](https://github.com/BurntSushi/ripgrep/releases) instead of plain grep, as it has quite a bunch of usability and performance improvements over traditional grep, while having compatible interface and no extra dependencies).
-  However we also have a [process_logs](https://github.com/hyperledger/indy-plenum/tree/master/scripts/process_logs) utility script, which also can be useful.
+  However we also have a [process_logs](https://github.com/hyperledger-indy/indy-plenum/tree/master/scripts/process_logs) utility script, which also can be useful.
   More info about them will be provided in next sections.
 - Indy node control tool logs, located in `/var/log/indy/node_control.log`.
   They can be useful when investigating upgrade-related problems.
 - In case of Sovrin network there are public websites showing contents of different ledgers, even if network is down (they basically mirror ledgers in their local database).
   We find most user-friendly one to be [indyscan.io](https://indyscan.io).
   This can be useful as a quick check whether some transaction type was written in the past when investigating transaction-specific problems.
-- When in doubt about connectivity issues due to misconfigured firewalls or DPI a purpose-build tool [test_zmq](https://github.com/hyperledger/indy-plenum/blob/master/scripts/test_zmq/README.md) can be used.
+- When in doubt about connectivity issues due to misconfigured firewalls or DPI a purpose-build tool [test_zmq](https://github.com/hyperledger-indy/indy-plenum/blob/master/scripts/test_zmq/README.md) can be used.
 - Debug metrics.
   They are turned off by default, but can be turned on by adding `METRICS_COLLECTOR_TYPE = 'kv'` to `/etc/indy/indy_config.py` and restarting node.
   Tools for processing these metrics are scripts `process_logs` and `build_graph_from_csv` bundled with Indy Node.
@@ -95,7 +95,7 @@ In case of client-visible incidents first of all assess how bad situation is and
       Nodes IPs and ports can be found in pool ledger, which should be present on client.
       In case of Sovrin network nodes addresses also could be found from some 3rd party sites like [indyscan.io](https://indyscan.io).
     - If nodes are inaccessible from client check whether nodes are actually running and firewalls are configured properly (by asking corresponding Stewards).
-      When coordinating with Stewards an additional [purpose-built tool](https://github.com/hyperledger/indy-plenum/blob/master/scripts/test_zmq/README.md) can be used for checking ZeroMQ connectivity.
+      When coordinating with Stewards an additional [purpose-built tool](https://github.com/hyperledger-indy/indy-plenum/blob/master/scripts/test_zmq/README.md) can be used for checking ZeroMQ connectivity.
     - If nodes are running, but do not respond - check journalctl logs, there is a high change that nodes are perpetually crashing while trying to start up.
       This needs investigation (but usually it shouldn't take too long, since stack trace is available) and fixing source code.
 - If it is implossible to write to ledger
@@ -197,7 +197,7 @@ Indy Node pool can function even with some nodes failing, however it is better t
   - 46-51 - these codes are connected to promotions or demotions of validator nodes, and:
     - either indicate that some nodes were promoted or demoted, in which case pool need to choose a new primary, hence votes for view change
     - or indicate some transient problems when selecting new primary after changing number of nodes, so yet another view change is needed
-  - other suspicion codes can be found [here](https://github.com/hyperledger/indy-plenum/blob/master/plenum/server/suspicion_codes.py)
+  - other suspicion codes can be found [here](https://github.com/hyperledger-indy/indy-plenum/blob/master/plenum/server/suspicion_codes.py)
 - `started view change to view` - this marks start of view change
 - `finished view change to view` - view change service accepted NEW_VIEW message (so there is enough connectivity between honest nodes to reach consensus), however there are some cases when ordering in new view fails and another view change will be needed
 - `started participating` - node finished all side activities (like catch up or view change) and started participating in consensus

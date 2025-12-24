@@ -6,7 +6,7 @@ NOTE: Since GC regularly updates their user interface, this document becomes out
 
 #### Installation
 
-TIP: Make a copy of the [Node Installation Setup Spreadsheet Template](https://github.com/hyperledger/indy-node/blob/main/docs/source/install-docs/node-installation-info.xlsx) to store your Node information during installation.
+TIP: Make a copy of the [Node Installation Setup Spreadsheet Template](https://github.com/hyperledger-indy/indy-node/blob/main/docs/source/install-docs/node-installation-info.xlsx) to store your Node information during installation.
 
 1. To prepare for VM creation, there are a few preliminary steps needed. First you might need to create a project in which you will create your VM. You will then need to set up items needed for Node networking (detailed steps below). You will also need to create a snapshot schedule so that your VM can be backed up automatically (optional, but this is the only method described herein that satisfies the "backup" requirement).
 2. From the GCP console ([https://console.cloud.google.com/](https://console.cloud.google.com/)) scroll down in the upper left hamburger menu to the 'Networking' section, select 'VPC Network', then 'VPC Networks' If you haven’t already, you might need to “Enable” the compute engine API.
@@ -378,4 +378,4 @@ TIP: Make a copy of the [Node Installation Setup Spreadsheet Template](https://g
             6. On your 2FA phone app, add an account, and then scan the barcode or enter the 16 character secret key from step 4’s output.
             7. Log out and then log back in to check and make sure it worked!
     5. All of your secondary admin users should be setup now.
-28. You can now begin the Indy Node installation using the [Validator Preparation Guide](https://github.com/hyperledger/indy-node/tree/main/docs/source/install-docs/validator-prep-20.04.md).
+28. You can now begin the Indy Node installation using the [Validator Preparation Guide](https://github.com/hyperledger-indy/indy-node/tree/main/docs/source/install-docs/validator-prep-20.04.md).

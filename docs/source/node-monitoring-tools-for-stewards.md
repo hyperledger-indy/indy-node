@@ -9,7 +9,7 @@
 
 Currently, indy-node emits different events via the Plugin Manager when certain criteria are met. The Plugin Manager tries to import all pip packages which names start with "indynotifier*". Each of these packages is required to expose `send_message`; interface which is used to pass the event with the associated message to the package for further handling.
 
-The Plugin Manager code is located at [here](https://github.com/hyperledger/indy-plenum/blob/master/plenum/server/notifier_plugin_manager.py#L23).
+The Plugin Manager code is located at [here](https://github.com/hyperledger-indy/indy-plenum/blob/master/plenum/server/notifier_plugin_manager.py#L23).
 
 ### Events Emitted
 

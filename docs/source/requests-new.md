@@ -31,9 +31,9 @@ This doc is about supported client"s Request (both write and read ones).
 If you are interested in transactions and their representation on the Ledger (that is internal one),
 then have a look at [transactions](transactions.md).
 
-[indy-sdk](https://github.com/hyperledger/indy-sdk) expects the format as specified below.
+[indy-sdk](https://github.com/hyperledger-indy/indy-sdk) expects the format as specified below.
 
-See [roles and permissions](https://github.com/hyperledger/indy-node/blob/master/docs/source/auth_rules.md) on the roles and who can create each type of transactions.
+See [roles and permissions](https://github.com/hyperledger-indy/indy-node/blob/master/docs/source/auth_rules.md) on the roles and who can create each type of transactions.
 
 
 ## Base Client-to-Node and Node-to-Node serialization 
@@ -413,7 +413,7 @@ The format of each request-specific data for each type of request.
 
 ### NYM
 Creates a new NYM record for a specific user, endorser, steward or trustee.
-Note that only trustees and stewards can create new endorsers and trustee can be created only by other trusties (see [roles](https://github.com/hyperledger/indy-node/blob/master/docs/source/auth_rules.md)).
+Note that only trustees and stewards can create new endorsers and trustee can be created only by other trusties (see [roles](https://github.com/hyperledger-indy/indy-node/blob/master/docs/source/auth_rules.md)).
 
 The request can be used for 
 creation of new DIDs, setting and rotation of verification key, setting and changing of roles.
@@ -434,7 +434,7 @@ creation of new DIDs, setting and rotation of verification key, setting and chan
     - 2 (STEWARD)
     - 101 (ENDORSER)
     
-  A TRUSTEE can change any Nym's role to None, this stopping it from making any writes (see [roles](https://github.com/hyperledger/indy-node/blob/master/docs/source/auth_rules.md)).
+  A TRUSTEE can change any Nym's role to None, this stopping it from making any writes (see [roles](https://github.com/hyperledger-indy/indy-node/blob/master/docs/source/auth_rules.md)).
   
 - `verkey` (base58-encoded string; optional): 
 
@@ -1390,7 +1390,7 @@ Command to change Pool's configuration
 
 ### LEDGERS_FREEZE
 
-Freeze deprecated ledgers (default ledgers such as the domain, config, pool, and audit ledgers cannot be frozen). If a ledger is frozen it can be used for reading but not for writing. Frozen ledgers will not be caught up by new nodes and they can't be unfrozen. Frozen ledgers can be removed without breaking consensus, but this would prevent third parties from auditing the ledger history. [More information is in the Indy Plenum documenation](https://hyperledger/indy-plenum/tree/master/docs/source/transaction_freeze_ledgers.md).
+Freeze deprecated ledgers (default ledgers such as the domain, config, pool, and audit ledgers cannot be frozen). If a ledger is frozen it can be used for reading but not for writing. Frozen ledgers will not be caught up by new nodes and they can't be unfrozen. Frozen ledgers can be removed without breaking consensus, but this would prevent third parties from auditing the ledger history. [More information is in the Indy Plenum documenation](https://hyperledger-indy/indy-plenum/tree/master/docs/source/transaction_freeze_ledgers.md).
 
 The request has static and dynamic validations. Static validation checks to avoid freezing base ledgers (pool, audit, domain and config). Dynamic validation checks the existence of ledgers before freezing. Authorize checks the permissions for the freeze request (3 trustee signatures are needed by default).
 

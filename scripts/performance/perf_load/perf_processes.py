@@ -28,7 +28,7 @@ from perf_load.perf_utils import PoolRegistry
 
 
 parser = argparse.ArgumentParser(description='The script generates bunch of txns for the pool with Indy SDK. '
-                                 'Detailed description: https://github.com/hyperledger/indy-node/docs/process-based-load-script.md')
+                                 'Detailed description: https://github.com/hyperledger-indy/indy-node/docs/process-based-load-script.md')
 
 parser.add_argument('-c', '--clients', default=0, type=int, required=False, dest='clients',
                     help='Number of client you want to create. '

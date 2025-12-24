@@ -1,6 +1,6 @@
 # Create a Network and Start Nodes
 
-Please be aware that recommended way of starting a pool is to [use Docker](https://github.com/hyperledger/indy-node/blob/master/environment/docker/pool/README.md).
+Please be aware that recommended way of starting a pool is to [use Docker](https://github.com/hyperledger-indy/indy-node/blob/master/environment/docker/pool/README.md).
 
 In order to run your own Network, you need to do the following for each Node:
 1. Install Indy Node
@@ -81,7 +81,7 @@ There are at least two important reasons for this:
  - preventing the indy-node process from reaching of open file descriptors limit caused by clients connections
  - preventing the indy-node process from large memory usage as ZeroMQ creates the separate queue for each TCP connection.
 
-Instructions related to iptables setup can be found [here](https://github.com/hyperledger/indy-node/blob/master/docs/source/setup-iptables.md).
+Instructions related to iptables setup can be found [here](https://github.com/hyperledger-indy/indy-node/blob/master/docs/source/setup-iptables.md).
 
 #### Running Node
 

@@ -1,9 +1,9 @@
 ![logo](collateral/logos/indy-logo.png)
 
-[![Open in Gitpod](https://gitpod.io/button/open-in-gitpod.svg)](https://gitpod.io/#https://github.com/hyperledger/indy-node/tree/main)
+[![Open in Gitpod](https://gitpod.io/button/open-in-gitpod.svg)](https://gitpod.io/#https://github.com/hyperledger-indy/indy-node/tree/main)
 
 <p float="left">
-  <a href="https://scorecard.dev/viewer/?uri=github.com/hyperledger/indy-node"><img src="https://api.scorecard.dev/projects/github.com/hyperledger/indy-node/badge" />
+  <a href="https://scorecard.dev/viewer/?uri=github.com/hyperledger-indy/indy-node"><img src="https://api.scorecard.dev/projects/github.com/hyperledger-indy/indy-node/badge" />
 </p>
 
 # Indy Node
@@ -46,7 +46,7 @@ The following changes were made to the branches:
 This codebase embodies all the functionality to run nodes (validators and/or observers)
 that provide a [self-sovereign identity ecosystem](https://sovrin.org) on top of a
 distributed ledger. It is the core project for Indy; over time, all other indy-\* projects may
-collapse into this one, except for [indy-sdk](https://github.com/hyperledger/indy-sdk).
+collapse into this one, except for [indy-sdk](https://github.com/hyperledger-indy/indy-sdk).
 
 Indy has its own distributed ledger based on RBFT.
 
@@ -60,9 +60,9 @@ with a different network, using whatever conventions a community chooses.
 ##### Getting Started Guide
 
 We recommend that developers should explore
-[Indy Walk through](https://github.com/hyperledger/indy-sdk/blob/master/docs/getting-started/indy-walkthrough.md) to learn about Indy basics
-or [Getting Started Guide with VCX](https://github.com/hyperledger/indy-sdk/blob/master/vcx/docs/getting-started/getting-started.md) and
-[Getting Started Notebook](https://github.com/hyperledger/indy-sdk/blob/master/docs/getting-started/getting-started.ipynb).
+[Indy Walk through](https://github.com/hyperledger-indy/indy-sdk/blob/master/docs/getting-started/indy-walkthrough.md) to learn about Indy basics
+or [Getting Started Guide with VCX](https://github.com/hyperledger-indy/indy-sdk/blob/master/vcx/docs/getting-started/getting-started.md) and
+[Getting Started Notebook](https://github.com/hyperledger-indy/indy-sdk/blob/master/docs/getting-started/getting-started.ipynb).
 
 
 ##### Hyperledger Wiki-Indy
@@ -73,15 +73,15 @@ If you haven't done so already, please visit the main resource for all things "I
 - Refer to our documentation site at `indy.readthedocs.io` for the most current documentation and walkthroughs
   - [indy.readthedocs.io/projects/plenum](https://hyperledger-indy.readthedocs.io/projects/plenum/en/latest/index.html)
   - [indy.readthedocs.io/projects/node](https://hyperledger-indy.readthedocs.io/projects/node/en/latest/index.html)
-- Please visit [Technical Overview of Plenum](https://github.com/hyperledger/indy-plenum/blob/master/docs/source/main.md).
-- More documentation can be found in [indy-plenum-docs](https://github.com/hyperledger/indy-plenum/blob/master/docs)
-and [indy-node-docs](https://github.com/hyperledger/indy-node/blob/master/docs/source).
+- Please visit [Technical Overview of Plenum](https://github.com/hyperledger-indy/indy-plenum/blob/master/docs/source/main.md).
+- More documentation can be found in [indy-plenum-docs](https://github.com/hyperledger-indy/indy-plenum/blob/master/docs)
+and [indy-node-docs](https://github.com/hyperledger-indy/indy-node/blob/master/docs/source).
 
 ## Indy Node Repository Structure
 
 Indy Node repo consists of the following parts:
 - indy-node:
-    - [indy-plenum](https://github.com/hyperledger/indy-plenum)-based implementation of distributed ledger
+    - [indy-plenum](https://github.com/hyperledger-indy/indy-plenum)-based implementation of distributed ledger
     - Extends plenum's base pool functionality with specific transactions support (CLAIM_DEF, SCHEMA, POOL_UPGRADE, etc.)
 - indy-common
     - Common code for indy-node
@@ -95,13 +95,13 @@ Indy Node repo consists of the following parts:
 
 ## Dependent Projects
 
-- [indy-plenum](https://github.com/hyperledger/indy-plenum)
+- [indy-plenum](https://github.com/hyperledger-indy/indy-plenum)
     - The heart of the distributed ledger technology inside Hyperledger Indy.
     - Most probably you will need to make changes in Plenum if you want to contribute to Indy.
       So, if you want to work with Indy Node, you will need to have the Plenum code as well in most of the cases
       and work with two projects at the same time
       (see [How to Start Working with the Code](#how-to-start-working-with-the-code) below).
-- [indy-sdk](https://github.com/hyperledger/indy-sdk)
+- [indy-sdk](https://github.com/hyperledger-indy/indy-sdk)
     - An official SDK for Indy.
     - It contains client and anoncreds implementation
     - You don't need it to contribute to Indy-Node. But please use indy-sdk for your own applications dealing with Indy ecosystem.
@@ -139,8 +139,8 @@ The described process is automated in one of the ways below (it allow to install
  - **Docker** [Start Pool with Docker](environment/docker/pool/README.md)
 
  - **Docker-based pool using with new libindy-based CLI**:
-   - [Start Pool Locally](https://github.com/hyperledger/indy-sdk/blob/master/README.md#how-to-start-local-nodes-pool-with-docker)
-   - [Get Started with Libindy](https://github.com/hyperledger/indy-sdk/blob/master/doc/getting-started/getting-started.md)
+   - [Start Pool Locally](https://github.com/hyperledger-indy/indy-sdk/blob/master/README.md#how-to-start-local-nodes-pool-with-docker)
+   - [Get Started with Libindy](https://github.com/hyperledger-indy/indy-sdk/blob/master/doc/getting-started/getting-started.md)
 
  - **Also coming soon:** Create virtual machines in AWS.
 
@@ -154,8 +154,8 @@ If you are new to the concept of devcontainers in combination with VSCode [here]
 Simply clone this repository and VSCode will most likely ask you to open it in the devcontainer, if you have the correct extension("ms-vscode-remote.remote-containers") installed.
 If VSCode didn't ask to open it, open the command palette and use the `Remote-Containers: Rebuild and Reopen in Container` command.
 
-If you want to use Gitpod simply use this [link](https://gitpod.io/#https://github.com/hyperledger/indy-node/tree/main)
-or if you want to work with your fork, prefix the entire URL of your branch with  `gitpod.io/#` so that it looks like `https://gitpod.io/#https://github.com/hyperledger/indy-node/tree/main`.
+If you want to use Gitpod simply use this [link](https://gitpod.io/#https://github.com/hyperledger-indy/indy-node/tree/main)
+or if you want to work with your fork, prefix the entire URL of your branch with  `gitpod.io/#` so that it looks like `https://gitpod.io/#https://github.com/hyperledger-indy/indy-node/tree/main`.
 
 **Note**: Be aware that the config files for Gitpod and VSCode are currently only used in the `main` branch!
 
@@ -189,7 +189,7 @@ If you made changes in both indy-plenum and indy-node, you need to do the follow
 - Raise a PR to indy-plenum's master and wait until code is reviewed and merged (see above)
     - So, a new build of indy-plenum is created
 - Note a just built version `X.Y.Z.devB` of indy-plenum (you can check it in [pypi](https://pypi.python.org/pypi/indy-plenum) or on CI server).
-- Change indy-plenum's dependency version to the new one in indy-node's [setup.py](https://github.com/hyperledger/indy-node/blob/master/setup.py).
+- Change indy-plenum's dependency version to the new one in indy-node's [setup.py](https://github.com/hyperledger-indy/indy-node/blob/master/setup.py).
 - Raise PR to indy-node's master and wait until code is reviewed and merged (see above)
     - So, a new build of indy-node is created
 
@@ -198,20 +198,20 @@ If you made changes in both indy-plenum and indy-node, you need to do the follow
 
 - Indy-plenum is based on [RBFT](https://pakupaku.me/plaublin/rbft/5000a297.pdf) protocol
 - Please have a look at documents and diagrams in [docs/source](docs/source) folder
-- Please have a look at documents and diagrams in Plenum's [docs](https://github.com/hyperledger/indy-plenum/tree/master/docs) folder, or on https://indy.readthedocs.io/projects/plenum :
-    - [Technical Overview of Plenum](https://github.com/hyperledger/indy-plenum/blob/master/docs/source/main.md)
-    - [Plenum Consensus Algorithm Diagram](https://github.com/hyperledger/indy-plenum/blob/master/docs/source/diagrams/consensus-protocol.png)
-    - [Glossary](https://github.com/hyperledger/indy-plenum/blob/master/docs/source/glossary.md)
-    - [Storages](https://github.com/hyperledger/indy-plenum/blob/master/docs/source/storage.md)
-    - [Request Handling](https://github.com/hyperledger/indy-plenum/blob/master/docs/source/request_handling.md)
-    - [Catchup](https://github.com/hyperledger/indy-plenum/blob/master/docs/source/catchup.md)
-    - [Catchup Diagram](https://github.com/hyperledger/indy-plenum/blob/master/docs/source/diagrams/catchup-procedure.png)
-    - [Audit Ledger](https://github.com/hyperledger/indy-plenum/blob/master/docs/source/audit_ledger.md)
-    - [Plugins](https://github.com/hyperledger/indy-plenum/blob/master/docs/source/plugins.md)
+- Please have a look at documents and diagrams in Plenum's [docs](https://github.com/hyperledger-indy/indy-plenum/tree/master/docs) folder, or on https://indy.readthedocs.io/projects/plenum :
+    - [Technical Overview of Plenum](https://github.com/hyperledger-indy/indy-plenum/blob/master/docs/source/main.md)
+    - [Plenum Consensus Algorithm Diagram](https://github.com/hyperledger-indy/indy-plenum/blob/master/docs/source/diagrams/consensus-protocol.png)
+    - [Glossary](https://github.com/hyperledger-indy/indy-plenum/blob/master/docs/source/glossary.md)
+    - [Storages](https://github.com/hyperledger-indy/indy-plenum/blob/master/docs/source/storage.md)
+    - [Request Handling](https://github.com/hyperledger-indy/indy-plenum/blob/master/docs/source/request_handling.md)
+    - [Catchup](https://github.com/hyperledger-indy/indy-plenum/blob/master/docs/source/catchup.md)
+    - [Catchup Diagram](https://github.com/hyperledger-indy/indy-plenum/blob/master/docs/source/diagrams/catchup-procedure.png)
+    - [Audit Ledger](https://github.com/hyperledger-indy/indy-plenum/blob/master/docs/source/audit_ledger.md)
+    - [Plugins](https://github.com/hyperledger-indy/indy-plenum/blob/master/docs/source/plugins.md)
 - Relationship between Entities and Transactions: [relationship diagram](docs/source/relationship-diagram.png)
 - Supported transactions and their format: [transactions](docs/source/transactions.md)
 - Supported requests (write, read) and their format: [requests](docs/source/requests.md)
-- [Network roles and permissions](https://github.com/hyperledger/indy-node/blob/master/docs/source/auth_rules.md)
+- [Network roles and permissions](https://github.com/hyperledger-indy/indy-node/blob/master/docs/source/auth_rules.md)
 - [Indy file folder structure guideline](docs/source/indy-file-structure-guideline.md)
 - [Helper Scripts](docs/source/helper-scripts.md)
 - [Pool Upgrade](docs/source/pool-upgrade.md)

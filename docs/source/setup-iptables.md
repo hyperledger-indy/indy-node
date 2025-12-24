@@ -15,11 +15,11 @@ NOTE: You will need to have sudo privileges to work with iptables.
 ## Using indy scripts
 
 For ease of use and for people that are not familiar with iptables we've added two scripts:
- - [`setup_iptables`](https://github.com/hyperledger/indy-node/blob/main/scripts/setup_iptables):
+ - [`setup_iptables`](https://github.com/hyperledger-indy/indy-node/blob/main/scripts/setup_iptables):
     - By default this scripts adds rules to iptables to limit the number of simultaneous clients connections for a specified port.
     - To get a full list of options run `./setup_iptables -h` from the scripts directory.
 
- - [`setup_indy_node_iptables`](https://github.com/hyperledger/indy-node/blob/main/scripts/setup_indy_node_iptables):
+ - [`setup_indy_node_iptables`](https://github.com/hyperledger-indy/indy-node/blob/main/scripts/setup_indy_node_iptables):
     - A wrapper around `setup_iptables` which gets client port and connection limit settings from the `/etc/indy/indy.env` that is created by the `init_indy_node` script.
 
 Which one you use depends on how you installed indy-node on your server.  Refer to the [For deb package based installations](#for-deb-package-based-installations), and [For pip based installations](#for-pip-based-installations) sections below.
@@ -43,7 +43,7 @@ Before you run the scripts you should ensure you are using the latest scripts an
 
 1. Download the latest version of the script.
     ```
-    sudo curl -o /usr/local/bin/setup_iptables https://raw.githubusercontent.com/hyperledger/indy-node/main/scripts/setup_iptables
+    sudo curl -o /usr/local/bin/setup_iptables https://raw.githubusercontent.com/hyperledger-indy/indy-node/main/scripts/setup_iptables
     ```
     The sha256 checksum for the current version of the script is `a0e4451cc49897dc38946091b245368c1f1360201f374a3ad121925f9aa80664`
 
