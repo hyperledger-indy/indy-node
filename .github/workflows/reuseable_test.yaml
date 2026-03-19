@@ -29,7 +29,7 @@ jobs:
       fail-fast: false
     steps:
       - name: Check out code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       # ===============================================
       # Caching cannot be used.
@@ -47,7 +47,7 @@ jobs:
       #     restore-keys: |
       #       ${{ runner.os }}-indy-node-pip-
       - name: Download node deb
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: indy_node-deb
 
@@ -90,7 +90,7 @@ jobs:
       - name: Upload Detailed Test Failure Results
         # The test runner only emits the detailed test results if the tests fail.
         if: (steps.node-test.outcome == 'failure') && failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: detailed-test-result-slice-${{ matrix.slice }}
           path: test-result-node-${{ matrix.slice }}.txt
