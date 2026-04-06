@@ -41,7 +41,7 @@ However if more than _f_ nodes become affected then pool will not be able to do 
 
 Most useful places get info are the following:
 - [Indy CLI](https://github.com/hyperledger/indy-sdk/tree/master/cli) can be used for sending read and write requests to pool, as well as checking general connectivity.
-- Either VALIDATOR_INFO command sent through Indy CLI (in case of Sovrin network you'll need to have keys for priveleged DID to do so), or [validator-info](https://github.com/hyperledger/indy-node/blob/master/design/validator_info.md) script run on validator node.
+- Either the authenticated VALIDATOR_INFO command sent through Indy CLI (by default available to Trustee, Steward, and Network Monitor DIDs), or the local [validator-info](https://github.com/hyperledger/indy-node/blob/master/design/validator_info.md) script run on the validator node.
   These tools provide important information like how many nodes are connected to each other, when last write happened (due to freshness check it should happen at least once per 5 minutes), whether a view change is in progress now or other important data, which is useful to assess pool current health and can be a starting point for further investigation, when needed.
 - `journalctl` logs can be useful because they contain tracebacks of indy-node crashes, if they happened, and these logs are really easy to check.
   Sometime crashes can be due to some bugs in code, but also they can be caused by insufficient resource (either memory or disk space), and if this is the case `journalctl` logs can provide a quick answer.
