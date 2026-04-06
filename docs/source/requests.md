@@ -4381,7 +4381,9 @@ The command to restart all nodes at the time specified in field "datetime"(sent 
 ```
 
 ### VALIDATOR_INFO
-Command provide info from all the connected nodes without need of consensus.
+Authenticated command that provides info from all the connected nodes without need of consensus.
+By default it is available to Trustee, Steward, and Network Monitor roles through the
+`VALIDATOR_INFO` auth rule.
 
 *Request Example*:
 ```

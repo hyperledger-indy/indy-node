@@ -65,13 +65,18 @@ This file is updated by node once a minute and contains following information:
 ```
 
 ## Modification - New Read Command
-Validator_info accessible as read command, available for Steward and Trustee. New command VALIDATOR_INFO provide info from
-all the connected nodes without need of consensus (similar to force=True flag in upgrade cmd).
+Validator_info is accessible as an authenticated read command for Trustee, Steward, and Network Monitor roles.
+The VALIDATOR_INFO command provides info from all the connected nodes without need of consensus
+(similar to force=True flag in upgrade cmd).
 Command allow requesting all parameters or some subset of parameters.
 
 The client sends a command with some parameters to each node. There are only one parameter now - node alias for get its info. But parameters list will expanded later.
 After receiving the request, each node get data from its field, and then sends the Json result without compression to the client.
 The client should not wait for the consensus of the all node, but should handle the response from each node separately.
+
+The local `validator-info` command on the node and the authenticated `get-validator-info`
+transaction are expected to expose the same additional metrics set. Access to the remote
+transaction is controlled through the auth rules for `VALIDATOR_INFO`.
 
 For reference: [INDY-1184](https://jira.hyperledger.org/browse/INDY-1184)
 
