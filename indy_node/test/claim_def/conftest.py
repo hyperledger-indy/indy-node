@@ -1,7 +1,7 @@
 import json
 
 import pytest
-from indy.ledger import parse_get_schema_response, build_get_schema_request
+from indy_node.test.indy_vdr_ledger import parse_get_schema_response, build_get_schema_request
 
 from indy_common.config import SCHEMA_ATTRIBUTES_LIMIT
 from indy_node.test.api.helper import sdk_write_schema

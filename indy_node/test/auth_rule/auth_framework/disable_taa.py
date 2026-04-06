@@ -1,7 +1,7 @@
 import json
 
 import pytest
-from indy.ledger import build_acceptance_mechanisms_request
+from indy_node.test.indy_vdr_ledger import build_acceptance_mechanisms_request
 
 from indy_common.authorize.auth_actions import ADD_PREFIX
 from indy_common.authorize.auth_constraints import AuthConstraint, IDENTITY_OWNER

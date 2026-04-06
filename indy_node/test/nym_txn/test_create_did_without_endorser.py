@@ -2,7 +2,7 @@ import json
 
 import pytest
 from indy.did import create_and_store_my_did
-from indy.ledger import build_nym_request
+from indy_node.test.indy_vdr_ledger import build_nym_request
 
 from indy_common.authorize.auth_actions import ADD_PREFIX
 from indy_common.authorize.auth_constraints import AuthConstraint, OFF_LEDGER_SIGNATURE, CONSTRAINT_ID

@@ -4,7 +4,7 @@ from random import randint
 import time
 from typing import Optional
 
-from indy.ledger import build_get_attrib_request
+from indy_node.test.indy_vdr_ledger import build_get_attrib_request
 from libnacl.secret import SecretBox
 from plenum.common.exceptions import RequestNackedException
 from plenum.test.helper import sdk_get_and_check_replies

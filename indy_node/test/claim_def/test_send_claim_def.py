@@ -2,7 +2,7 @@ import json
 
 import pytest
 from indy.anoncreds import issuer_create_and_store_credential_def, issuer_create_schema
-from indy.ledger import build_cred_def_request, build_schema_request
+from indy_node.test.indy_vdr_ledger import build_cred_def_request, build_schema_request
 
 from indy_common.constants import REF
 from indy_node.test.helper import modify_field

@@ -3,7 +3,7 @@ import time
 
 from indy import blob_storage
 from indy.anoncreds import issuer_create_and_store_revoc_reg
-from indy.ledger import build_revoc_reg_def_request, build_revoc_reg_entry_request
+from indy_node.test.indy_vdr_ledger import build_revoc_reg_def_request, build_revoc_reg_entry_request
 
 from plenum.common.types import f
 

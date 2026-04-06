@@ -2,7 +2,7 @@ import pytest
 import json
 
 from indy.did import abbreviate_verkey, create_and_store_my_did
-from indy.ledger import build_get_nym_request, build_nym_request
+from indy_node.test.indy_vdr_ledger import build_get_nym_request, build_nym_request
 
 from plenum.common.util import randomString
 from plenum.test.helper import sdk_get_and_check_replies

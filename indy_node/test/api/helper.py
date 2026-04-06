@@ -3,7 +3,7 @@ import random
 
 import base58
 from indy.anoncreds import issuer_create_schema
-from indy.ledger import build_schema_request
+from indy_node.test.indy_vdr_ledger import build_schema_request
 
 from indy_common.constants import RS_ID, RS_TYPE, RS_NAME, RS_VERSION, RS_CONTENT
 from plenum.common.constants import TXN_TYPE

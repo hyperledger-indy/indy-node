@@ -1,7 +1,7 @@
 import json
 
 import pytest
-from indy.ledger import build_acceptance_mechanisms_request
+from indy_node.test.indy_vdr_ledger import build_acceptance_mechanisms_request
 
 from plenum.common.util import randomString
 from plenum.test.helper import sdk_get_and_check_replies

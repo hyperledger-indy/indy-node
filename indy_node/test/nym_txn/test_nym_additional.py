@@ -2,7 +2,7 @@ import json
 import pytest
 
 from indy.did import create_and_store_my_did, replace_keys_start, replace_keys_apply
-from indy.ledger import build_get_nym_request
+from indy_node.test.indy_vdr_ledger import build_get_nym_request
 from indy_common.constants import ENDORSER_STRING
 from indy_node.test.helper import sdk_add_attribute_and_check
 from plenum.common.exceptions import RequestRejectedException

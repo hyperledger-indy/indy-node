@@ -15,7 +15,7 @@ from indy_node.test.schema.test_send_get_schema import send_schema_seq_no
 from indy_node.test.schema.test_send_get_schema import send_schema_req
 
 from indy.anoncreds import issuer_create_schema
-from indy.ledger import build_schema_request
+from indy_node.test.indy_vdr_ledger import build_schema_request
 
 
 def test_client_cant_send_nym(looper,

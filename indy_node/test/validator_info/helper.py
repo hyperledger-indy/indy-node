@@ -1,7 +1,7 @@
 import json
 
 from indy.did import create_and_store_my_did
-from indy.ledger import build_get_validator_info_request
+from indy_node.test.indy_vdr_ledger import build_get_validator_info_request
 
 from indy_node.test.pool_restart.helper import sdk_get_and_check_multiply_replies
 from plenum.common.util import randomString
