@@ -3,7 +3,11 @@ import time
 import time
 
 import pytest
-from indy.ledger import build_get_revoc_reg_def_request, build_get_revoc_reg_request, build_get_revoc_reg_delta_request
+from indy_node.test.indy_vdr_ledger import (
+    build_get_revoc_reg_def_request,
+    build_get_revoc_reg_request,
+    build_get_revoc_reg_delta_request,
+)
 
 from common.serializers.serialization import domain_state_serializer
 from indy_common.authorize.auth_actions import ADD_PREFIX

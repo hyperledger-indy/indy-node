@@ -3,7 +3,7 @@ import time
 import json
 
 from indy.anoncreds import issuer_create_and_store_credential_def
-from indy.ledger import build_cred_def_request
+from indy_node.test.indy_vdr_ledger import build_cred_def_request
 
 from indy_common.state.domain import make_state_path_for_claim_def
 from indy_node.test.anon_creds.helper import get_cred_def_id, create_revoc_reg, create_revoc_reg_entry

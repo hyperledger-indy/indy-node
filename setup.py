@@ -28,7 +28,7 @@ with open(metadata['__file__'], 'r') as f:
 BASE_DIR = os.path.join(os.path.expanduser("~"), ".indy")
 
 tests_require = ['attrs>=20.3.0', 'pytest>=6.2.2', 'pytest-xdist>=2.2.1', 'pytest-forked>=1.3.0',
-                 'python3-indy==1.16.0.post236', 'pytest-asyncio>=0.14.0']
+                 'python3-indy==1.16.0.post236', 'indy_vdr>=0.4.1', 'pytest-asyncio>=0.14.0']
 
 setup(
     name=metadata['__title__'],

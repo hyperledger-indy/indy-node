@@ -3,7 +3,7 @@ from contextlib import contextmanager
 
 import base58
 from indy.did import replace_keys_start, replace_keys_apply
-from indy.ledger import (
+from indy_node.test.indy_vdr_ledger import (
     build_attrib_request, build_get_attrib_request,
     build_get_auth_rule_request, build_auth_rule_request,
     build_auth_rules_request)

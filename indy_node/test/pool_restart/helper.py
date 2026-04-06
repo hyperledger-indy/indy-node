@@ -3,7 +3,7 @@ import json
 import socket
 from indy.did import create_and_store_my_did
 from indy.error import ErrorCode
-from indy.ledger import build_pool_restart_request
+from indy_node.test.indy_vdr_ledger import build_pool_restart_request
 
 from plenum.common.util import randomString
 from plenum.test.helper import sdk_get_replies, sdk_check_reply
@@ -104,4 +104,3 @@ async def prepare_restart_request(wallet, named_seed, action="start",
                                                        action,
                                                        restart_time)
     return restart_request, named_did
-

@@ -1,7 +1,7 @@
 import json
 
 import pytest
-from indy.ledger import build_get_schema_request
+from indy_node.test.indy_vdr_ledger import build_get_schema_request
 from plenum.common.exceptions import RequestNackedException
 
 from plenum.common.constants import DATA, NAME, VERSION, TXN_METADATA, TXN_METADATA_SEQ_NO

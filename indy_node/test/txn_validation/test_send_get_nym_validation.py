@@ -1,7 +1,7 @@
 from binascii import hexlify
 import pytest
 
-from indy.ledger import build_get_nym_request
+from indy_node.test.indy_vdr_ledger import build_get_nym_request
 from indy_common.constants import ENDORSER_STRING
 from indy_node.test.helper import check_str_is_base58_compatible, modify_field, \
     createUuidIdentifier, createHalfKeyIdentifierAndAbbrevVerkey, createCryptonym

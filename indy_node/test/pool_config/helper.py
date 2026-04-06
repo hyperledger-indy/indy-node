@@ -1,4 +1,4 @@
-from indy.ledger import build_pool_config_request
+from indy_node.test.indy_vdr_ledger import build_pool_config_request
 
 from plenum.test.helper import sdk_get_and_check_replies, sdk_sign_and_submit_req
 

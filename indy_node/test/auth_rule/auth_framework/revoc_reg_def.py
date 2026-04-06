@@ -1,7 +1,7 @@
 import json
 
 import pytest
-from indy.ledger import build_get_schema_request, parse_get_schema_response
+from indy_node.test.indy_vdr_ledger import build_get_schema_request, parse_get_schema_response
 
 from indy_common.state.domain import make_state_path_for_claim_def
 from plenum.common.types import OPERATION

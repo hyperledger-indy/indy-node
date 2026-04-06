@@ -1,7 +1,7 @@
 import json
 import pytest
 
-from indy.ledger import build_pool_config_request
+from indy_node.test.indy_vdr_ledger import build_pool_config_request
 
 from indy_node.test.nym_txn.test_nym_additional import get_nym
 from indy_node.test.upgrade.helper import sdk_ensure_upgrade_sent

@@ -2,7 +2,7 @@ import json
 import pytest
 
 from indy.anoncreds import issuer_create_and_store_credential_def
-from indy.ledger import build_get_cred_def_request, build_cred_def_request
+from indy_node.test.indy_vdr_ledger import build_get_cred_def_request, build_cred_def_request
 
 from plenum.common.exceptions import RequestNackedException
 from plenum.common.constants import TXN_METADATA, TXN_METADATA_ID

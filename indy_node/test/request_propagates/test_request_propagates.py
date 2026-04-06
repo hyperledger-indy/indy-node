@@ -2,8 +2,15 @@ import json
 
 import pytest
 from indy.anoncreds import issuer_create_schema, issuer_create_and_store_credential_def
-from indy.ledger import build_attrib_request, sign_request, build_schema_request, build_cred_def_request, \
-    build_nym_request, build_get_schema_request, parse_get_schema_response
+from indy_node.test.indy_vdr_ledger import (
+    build_attrib_request,
+    sign_request,
+    build_schema_request,
+    build_cred_def_request,
+    build_nym_request,
+    build_get_schema_request,
+    parse_get_schema_response,
+)
 
 from indy_node.test.helper import createHalfKeyIdentifierAndAbbrevVerkey
 from indy_common.types import Request

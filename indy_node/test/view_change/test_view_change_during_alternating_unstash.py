@@ -3,7 +3,7 @@ from collections import namedtuple
 from typing import Iterable
 
 import pytest
-from indy.ledger import build_pool_config_request, build_nym_request
+from indy_node.test.indy_vdr_ledger import build_pool_config_request, build_nym_request
 
 from plenum.common.messages.node_messages import PrePrepare, Prepare, Commit
 from plenum.common.request import Request

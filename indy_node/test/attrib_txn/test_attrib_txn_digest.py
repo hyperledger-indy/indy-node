@@ -1,7 +1,7 @@
 import json
 
 import pytest
-from indy.ledger import build_attrib_request, sign_request
+from indy_node.test.indy_vdr_ledger import build_attrib_request, sign_request
 
 from indy_common.types import Request
 from plenum.common.request import Request as PRequest

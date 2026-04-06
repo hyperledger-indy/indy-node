@@ -1,4 +1,4 @@
-from indy.ledger import append_request_endorser
+from indy_node.test.indy_vdr_ledger import append_request_endorser
 
 from plenum.test.helper import sdk_get_and_check_replies, sdk_send_signed_requests, sdk_multisign_request_object
 

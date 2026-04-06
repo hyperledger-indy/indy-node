@@ -1,6 +1,6 @@
 import json
 
-from indy.ledger import build_nym_request, sign_request, submit_request
+from indy_node.test.indy_vdr_ledger import build_nym_request, sign_request, submit_request
 
 from indy_common.state import domain
 from indy_node.test.helper import start_stopped_node, createHalfKeyIdentifierAndAbbrevVerkey

@@ -1,7 +1,7 @@
 import json
 
 import pytest
-from indy.ledger import build_get_schema_request, parse_get_schema_response
+from indy_node.test.indy_vdr_ledger import build_get_schema_request, parse_get_schema_response
 
 from indy_common.authorize import auth_map
 from indy_common.authorize.auth_actions import ADD_PREFIX, EDIT_PREFIX

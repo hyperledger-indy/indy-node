@@ -1,4 +1,4 @@
-from indy.ledger import build_nym_request
+from indy_node.test.indy_vdr_ledger import build_nym_request
 from indy_node.test.helper import createHalfKeyIdentifierAndAbbrevVerkey
 from indy_node.test.api.helper import validate_write_reply, validate_nym_txn
 from plenum.test.helper import sdk_get_reply, sdk_sign_and_submit_req
