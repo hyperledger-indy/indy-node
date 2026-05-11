@@ -1,1 +1,1 @@
-FROM ubuntu:16.04
+FROM ubuntu:26.04
