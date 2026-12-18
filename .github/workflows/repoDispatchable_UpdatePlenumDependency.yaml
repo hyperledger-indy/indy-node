@@ -1,28 +1,45 @@
-name: Repo Dispatched Update Plenum Dependecy
+name: Repo Dispatched Update Plenum Dependency
 
 on:
   repository_dispatch:
     types: [update-node]
 
 jobs:
-  update-setup:
-    runs-on: ubuntu-latest
+  rebuild-docker:
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: read
+      packages: write
     steps:
       - uses: actions/checkout@v4
-      - name: Update indy-plenum to ${{ github.event.client_payload.pyVersion }}
-        run: |
-          sed -i "s/\(indy-plenum==\)[^ ]*/\1${{ github.event.client_payload.pyVersion }},/g" setup.py
 
-      - name: Create Pull Request
-        uses: peter-evans/create-pull-request@v6
+      - name: Set image variables
+        id: vars
+        run: |
+          echo "owner=$(echo '${{ github.repository_owner }}' | tr '[:upper:]' '[:lower:]')" >> $GITHUB_OUTPUT
+          echo "plenum_owner=$(echo '${{ github.event.client_payload.dockerOwner || 'hyperledger' }}' | tr '[:upper:]' '[:lower:]')" >> $GITHUB_OUTPUT
+
+      - name: Log in to ghcr.io
+        uses: docker/login-action@v3
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-          author: ${{ github.actor }} <${{ github.event.pusher.email }}>
-          signoff: true
-          committer: ${{ github.actor }} <${{ github.event.pusher.email }}>
-          commit-message: "Automated Update to indy-plenum==${{ github.event.client_payload.pyVersion }}"
-          title: "Automated Update to indy-plenum==${{ github.event.client_payload.pyVersion }}"
-          body: "This PR updates the indy-plenum version in `setup.py` to use `indy-plenum==${{ github.event.client_payload.pyVersion }}`."
-          branch: "PlenumUpdates"
-          delete-branch: true
-          base: "DependencyUpdateTrigger"
+          registry: ghcr.io
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push base image
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          file: Dockerfile.base
+          push: true
+          build-args: |
+            PLENUM_IMAGE=ghcr.io/${{ steps.vars.outputs.plenum_owner }}/indy-plenum:${{ github.event.client_payload.dockerTag }}
+          tags: ghcr.io/${{ steps.vars.outputs.owner }}/indy-node-base:latest
+
+      - name: Build and push production image
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          file: Dockerfile
+          push: true
+          build-args: BASE_IMAGE=ghcr.io/${{ steps.vars.outputs.owner }}/indy-node-base:latest
+          tags: ghcr.io/${{ steps.vars.outputs.owner }}/indy-node:latest

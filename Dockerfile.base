@@ -1,0 +1,4 @@
+ARG PLENUM_IMAGE=ghcr.io/hyperledger-indy/indy-plenum:v1.15.0rc3
+FROM ${PLENUM_IMAGE}
+
+RUN pip3 install timeout-decorator>=0.5.0 distro==1.7.0
