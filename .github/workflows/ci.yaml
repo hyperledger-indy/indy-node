@@ -66,7 +66,7 @@ jobs:
           if [ -n "${{ inputs.plenum_image }}" ]; then
             echo "image=${{ inputs.plenum_image }}" >> $GITHUB_OUTPUT
           else
-            echo "image=ghcr.io/${OWNER}/indy-plenum:latest" >> $GITHUB_OUTPUT
+            echo "image=ghcr.io/hyperledger-indy/indy-plenum:v1.15.0rc3" >> $GITHUB_OUTPUT
           fi
 
       - name: Set up Docker Buildx
